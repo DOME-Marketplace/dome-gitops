@@ -145,6 +145,9 @@ data:
     
     # Database - using SQLite with persistent storage
     SQLALCHEMY_DATABASE_URI = 'sqlite:////app/data/superset.db'
+    # The web server threads and Celery share this file: wait up to 30s for a
+    # lock (default 5s) instead of failing with "database is locked".
+    SQLALCHEMY_ENGINE_OPTIONS = {"connect_args": {"timeout": 30}}
     
     # Redis configuration
     REDIS_HOST = '127.0.0.1'
@@ -564,6 +567,9 @@ data:
         mysqlclient==2.2.4 \
         pymssql==2.3.0 \
         || echo "Optional packages completed with warnings"
+    
+    echo "Switching SQLite to WAL mode (reads no longer wait for writes)..."
+    python -c "import sqlite3; print(sqlite3.connect('/app/data/superset.db').execute('PRAGMA journal_mode=WAL').fetchone()[0])"
     
     echo "Initializing Superset database..."
     superset db upgrade
