@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: syft
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+  labels:
+    purpose: security
+spec:
+  project: default
+  sources:
+  - repoURL: https://ckotzbauer.github.io/helm-charts
+    targetRevision: 0.51.1
+    chart: sbom-operator
+    helm:
+      releaseName: sbom-operator
+      valueFiles:
+      - $values/ionos_dev2/security/syft/values.yaml
+  - repoURL: https://github.com/DOME-Marketplace/dome-gitops
+    targetRevision: HEAD
+    ref: values
+  - repoURL: https://github.com/DOME-Marketplace/dome-gitops
+    targetRevision: HEAD
+    path: ionos_dev2/security/syft
+    directory:
+      include: dtrack-api-key-sealed-secret.yaml
+  destination:
+    namespace: security
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
