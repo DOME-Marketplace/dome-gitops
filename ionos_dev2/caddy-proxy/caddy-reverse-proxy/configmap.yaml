@@ -675,7 +675,7 @@ data:
         }
     }
 
-    dependency-track.dome-marketplace-sbx.org {
+    dependency-track.dome-marketplace-dev2.org {
         log {
             output stdout
             format json
