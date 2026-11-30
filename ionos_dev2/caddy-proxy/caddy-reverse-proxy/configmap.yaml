@@ -675,6 +675,45 @@ data:
         }
     }
 
+    dependency-track.dome-marketplace-dev2.org {
+        log {
+            output stdout
+            format json
+        }
+
+        header {
+            -Server
+            -Via
+        }
+
+        request_body {
+            max_size 10MiB
+        }
+
+        encode {
+            gzip 1
+            minimum_length 256
+        }
+
+        handle /* {
+            reverse_proxy dependency-track-frontend.security.svc.cluster.local:8080 {
+                transport http {
+                    dial_timeout            5s
+                    response_header_timeout 60s
+                }
+            }        
+        }
+        handle /api/* {
+            reverse_proxy dependency-track-api-server.security.svc.cluster.local:8080 {
+                transport http {
+                    dial_timeout            5s
+                    response_header_timeout 60s
+                }
+            }        
+        }          
+
+    }
+
     argocd.dome-marketplace-dev2.org {
         log {
             output stdout
