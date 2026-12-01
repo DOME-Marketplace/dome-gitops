@@ -366,7 +366,7 @@ dlt-adapter-hashnet:
   image:
     repository: ghcr.io/tolar-hashnet/dome-connector-dlt-interface
     pullPolicy: Always
-    tag: mainnet-v2-20261021
+    tag: mainnet-v2-20261201-desmos
 
   port: 8080
 
