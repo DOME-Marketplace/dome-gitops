@@ -490,7 +490,7 @@ data:
             'icon': 'fa-address-card',
             'token_key': 'access_token',
             'remote_app': {
-                'client_id': 'did:key:zDnaer6wstrAhZxM5ej7fvQbnf9aP3RdojhXEao431SMrN3Lb',
+                'client_id': 'did:key:zDnaeYW2qACJ9Y7pHDZkxSEAeSNS5xVE6m9H4xRkJmKMKNgfX',
                 'token_endpoint_auth_method': 'none',
                 'code_challenge_method': 'S256',
                 'issuer': 'https://verifier.dome-marketplace-dev2.org',
