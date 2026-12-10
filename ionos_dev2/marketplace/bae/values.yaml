@@ -128,7 +128,7 @@ business-api-ecosystem:
     deployment:
       image:
         repository: fiware/biz-ecosystem-charging-backend
-        tag: "11.9.1"
+        tag: "12.0.0"
         pullPolicy: Always
     
     plugins:
@@ -203,7 +203,7 @@ business-api-ecosystem:
     statefulset:
       image:
         repository: fiware/biz-ecosystem-logic-proxy
-        tag: "11.26.4"
+        tag: "12.1.0"
         pullPolicy: Always
 
     ingress: 
