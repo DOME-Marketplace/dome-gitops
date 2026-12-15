@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: backend-module
-          image: docker.ramp.eu/dome/dome-matomo-backend-app@sha256:0708412bd216230eee4ec63adff61a44fc1d7d8920eef0c5484d271a97971f35
+          image: docker.ramp.eu/dome/dome-matomo-backend-app@sha256:8f7bd7bac4a205bc39c22ed787301dc7d310bed97ebeac7e2cd5cfb57874b23c
           env:
             - name: MATOMO_HISTORICAL_BACKFILL_ENABLED
               value: "false"

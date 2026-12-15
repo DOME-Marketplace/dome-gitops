@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: ghcr-pull-secret
+  namespace: caddy-proxy
+spec:
+  encryptedData:
+    .dockerconfigjson: AgAY19kp9nqJLC0n1sBArR0eAY+hu8fzkogescXr1hWnOfr7wswB7mTLBOGfmCeF+0DcjxTRwJpNW9LNONlirMZeF7D9eCxQKVM+v5xQovc6zXwF9BzAxxJo1Y+TEvYtDidMky3PbZ5rRVBFMPuEfIHvzJwe6AvqadK7c2k9T8xetzcv9DG11+n0J8zPzOZQIIs+0wbsF4NZAkn1xlt7Fjt2oPX/7Wz1lFTnwtCcI2VVmZ5s8jb/icxAunp0tcC/s16EwhejxzLB+mmeuDE3nPZ1mcaNpVJ8bAyZy1JvBpXJ35c98yEYA5VaMOs/m2X+aSWc9CqF/Xn2Zj9VYjxgArh6cs0hyX47pLafJ4jOUC21g575kroFqiCEaYCqLlLZJisAOlwAQXAr7wGKOGBoR7YGU7sXnNYJQjdf2zpo3Phuh/QEbZ6mkd5mdMzO8C711gFtkArxZO5AWl6Atz8GbZLqsVluxW/Fpe7QG0A7L5aCGTKQWQiI2wcSv/L9iMqDsIayaXHuQxLnxmkn95GFQxkL+fRgcP7Th4t2ErNOuvXJ1EzvTwzE98eEW9/83L81xMfkG/BxcUHLUFhjaB5JilKptRODA8H2oNaT4G+PLd99WKof26oiCO19Sq86tVkLJtb8dRcP0izpPZvq9YluWyjdi6U0e+sOgetEEPTHQ50T4HCJKFD1Z3AAfI30JL8D0OLRZbwKo3xhj0KtgyFBpExCScjH+FL18xpEQFcPsDzuFuuE/bXJoWCgBCmtfhqABgtG1blsR2RyWzts6EBZlZPVE+zOi253XT8gEba5jmVvfUbeNvqED+PTr/Zg5oWVqQNKjf/PuniuS8LWTT6wEvvZxIexM4H/OdHLAkgTLwwsS4RuZLydscs9iFHMsliKjvMIca5tCrDKZIP9+LXR9GxN0WFss2S0KOA9R8vCMKW+YBXAeKVMUahQid9yludYfG8gNA==
+  template:
+    metadata:
+      name: ghcr-pull-secret
+      namespace: caddy-proxy
+    type: kubernetes.io/dockerconfigjson

@@ -542,7 +542,7 @@ data:
     # A restart just invalidates tokens that live 5 minutes anyway.
     GUEST_TOKEN_JWT_SECRET = secrets.token_urlsafe(48)
     GUEST_TOKEN_JWT_ALGO = 'HS256'
-    GUEST_TOKEN_JWT_EXP_SECONDS = 300
+    GUEST_TOKEN_JWT_EXP_SECONDS = 3600
     # Role applied to embedded (guest) viewers. Must NOT have all-datasource
     # access, otherwise the per-request RLS clauses are ignored. Gamma is fine.
     GUEST_ROLE_NAME = 'Gamma'
@@ -769,7 +769,7 @@ data:
           "datasets": [
             62,
             63,
-            65
+            64
           ],
           "clause": "vat = '{org}'"
         }
