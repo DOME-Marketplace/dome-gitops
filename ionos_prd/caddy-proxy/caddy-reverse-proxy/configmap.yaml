@@ -401,7 +401,7 @@ data:
         }
 
         handle /tmf-api/resourceCatalog* {
-            reverse_proxy tm-forum-api-resource-catalog.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-resource-catalog.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -410,7 +410,7 @@ data:
         }
 
         handle /tmf-api/resourceFunctionActivation* {
-            reverse_proxy tm-forum-api-resource-function-activation.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-resource-function-activation.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -419,7 +419,7 @@ data:
         }
 
         handle /tmf-api/resourceInventoryManagement* {
-            reverse_proxy tm-forum-api-resource-inventory.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-resource-inventory.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -428,7 +428,7 @@ data:
         }
 
         handle /tmf-api/serviceCatalogManagement* {
-            reverse_proxy tm-forum-api-service-catalog.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-service-catalog.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -437,7 +437,7 @@ data:
         }
 
         handle /tmf-api/serviceInventory* {
-            reverse_proxy tm-forum-api-service-inventory.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-service-inventory.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -446,7 +446,7 @@ data:
         }
 
         handle /tmf-api/usageManagement* {
-            reverse_proxy tm-forum-api-usage-management.svc.cluster.local:8080 {
+            reverse_proxy tm-forum-api-usage-management.marketplace.svc.cluster.local:8080 {
                 transport http {
                     dial_timeout            5s
                     response_header_timeout 60s
@@ -742,4 +742,43 @@ data:
                 }
             }        
         }  
+    }
+
+    dependency-track.dome-marketplace.eu {
+        log {
+            output stdout
+            format json
+        }
+
+        header {
+            -Server
+            -Via
+        }
+
+        request_body {
+            max_size 10MiB
+        }
+
+        encode {
+            gzip 1
+            minimum_length 256
+        }
+
+        handle /* {
+            reverse_proxy dependency-track-frontend.security.svc.cluster.local:8080 {
+                transport http {
+                    dial_timeout            5s
+                    response_header_timeout 60s
+                }
+            }        
+        }
+        handle /api/* {
+            reverse_proxy dependency-track-api-server.security.svc.cluster.local:8080 {
+                transport http {
+                    dial_timeout            5s
+                    response_header_timeout 60s
+                }
+            }        
+        }          
+
     }
