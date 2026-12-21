@@ -8,7 +8,7 @@ access-node:
     image:
       repository: in2workspace/in2-desmos-api
       # Overrides the image tag whose default is the chart appVersion.
-      tag: v2.0.28
+      tag: v2.0.29
       pullPolicy: Always
     resources:
       requests:
@@ -45,7 +45,7 @@ access-node:
       ## information about the access-node operator
       operator:
         # -- did of the organization running the node
-        organizationIdentifier: did:key:zDnaeXJqrRKLndub9uQEaghYMYwRZ4eaVnXHywjtaVRL8vTBm
+        organizationIdentifier: did:key:zDnaeVvPVVbxoo3B5ghiHqBftjcUyv1q4oeX3iXrLWCZi62oB
       ## connection information for the context broker
       broker:
         # -- provider of the broker
@@ -130,7 +130,7 @@ access-node:
     env:
       DEBUG: "*"
       RPC_ADDRESS: "https://red-t.alastria.io/v0/9461d9f4292b41230527d57ee90652a6"
-      ISS: "0x4a46c9fbd740dfceea9ede37dade8e10b52338a0f3dc2d1dbc55a2027e248320"
+      ISS: "0xa23717305c3d735e7d3fb6e548f96f980b648155f7d94bbf42f4615470a174b3"
 
   ## dlt adapter hashnet
   dlt-adapter-hashnet:
