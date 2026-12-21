@@ -320,6 +320,9 @@ data:
     # Add DOME usernames (sub_orgId) that should be Admin
     ADMIN_USERS = [
         'georgios.peppas@eurodyn.com_VATGR-094402295',
+        'did:key:zDnaerKrmbgU61yxvc1esSDMtM9okc6yGFqwk7srZHPrQy96w_VATGR-094402295',
+        'sofia.kordouli@eurodyn.com_VATGR-094402295',
+        'did:key:zDnaerBiTffXjn59xF3XYeUgu5e6QNtokZHKyLYFCJGETiJHj_VATGR-094402295',
     ]
 
     def decode_jwt_payload(token):
