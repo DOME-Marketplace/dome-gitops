@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: backend-module
-          image: docker.ramp.eu/dome/dome-matomo-backend-app@sha256:894b8cc6cdedaa44e3aeedafb5677a04a0dbd89f0a5dcc068db4a7b25a14c06c
+          image: docker.ramp.eu/dome/dome-matomo-backend-app@sha256:7b0ff8129ae0f47e6626b0402fcf09ba0c1e7b0ae96a5b544faa545472dfffb8
           ports:
             - containerPort: 8080
               name: http
