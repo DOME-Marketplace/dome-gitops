@@ -765,7 +765,38 @@ data:
     # A dashboard not listed here is denied. Format:
     #   {"<embed uuid>": [{"datasets": [1, 2], "clause": "vat = '{org}'"}]}
     cat > /app/pythonpath/dome_embed_rls.json << 'EOF'
-    {}
+    {
+      "c07e061a-dce4-414d-a9b9-a7a47108782a": [
+        {
+          "datasets": [
+            49,
+            48,
+            50
+          ],
+          "clause": "vat = '{org}'"
+        }
+      ],
+      "ca702221-a9b4-48f4-8991-ce0258387984": [
+        {
+          "datasets": [
+            52,
+            51,
+            53
+          ],
+          "clause": "vat = '{org}'"
+        }
+      ],
+      "54fc6dff-ff74-4407-a78d-7d3b0ff553de": [
+        {
+          "datasets": [
+            51,
+            53,
+            54
+          ],
+          "clause": "buyer_vat = '{org}'"
+        }
+      ]
+    }
     EOF
 
     # Ensure data directory exists
