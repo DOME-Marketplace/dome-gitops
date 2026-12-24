@@ -26,7 +26,7 @@ spec:
         - name: bookstack
           #image: production.eng.it:8433/dome/knowledgebase-sbx:0.0.2
           #image: production.eng.it:8433/dome/knowledgebase:1.1.0
-          image: production.eng.it:8433/dome/knowledgebase-sbx:1.0.3
+          image: production.eng.it:8433/dome/knowledgebase-sbx:1.2.0
           imagePullPolicy: Always
           env:
             - name: DB_HOST
@@ -52,6 +52,16 @@ spec:
               value: "oidc"
             - name: AUTH_AUTO_INITIATE
               value: "true"
+            - name: OIDC_DOME_ROLE_SYNC
+              value: "true"
+            - name: OIDC_DOME_EDITOR_ROLE_ID
+              value: "2"
+            - name: OIDC_USER_TO_GROUPS
+              value: "false"
+            - name: OIDC_DOME_EDITOR_CLAIM_PATH
+              value: "power"
+            - name: OIDC_DOME_EDITOR_CLAIM_FILTER
+              value: '{"type":"domain","domain":"DOME"}'
             - name: OIDC_NAME
               value: "DOME SSO"
             - name: OIDC_DISPLAY_NAME_CLAIMS
