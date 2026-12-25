@@ -304,7 +304,7 @@ access-node:
       - name: API_EXTENSION_ENABLED
         value: "true"
       - name: API_EXTENSION_PUT_ENABLED
-        value: "false"
+        value: "true"
       - name: GENERAL_SPLIT_OR_VALUES
         value: "false"
       - name: GENERAL_REPLACE_ON_UPDATE
